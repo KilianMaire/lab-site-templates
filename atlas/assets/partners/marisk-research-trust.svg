@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="72" viewBox="0 0 340 72" role="img" aria-label="Marisk Research Trust">
+  <title>Marisk Research Trust</title>
+  <g fill="#23386b">
+    <path d="M16 54V18h11l10 21 10-21h11v36h-9V33l-9 19h-6l-9-19v21z"/>
+  </g>
+  <rect x="72" y="18" width="2" height="36" fill="#9aa9c8"/>
+  <text x="86" y="33" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="0.4" fill="#23386b">MARISK</text>
+  <text x="86" y="52" font-family="Helvetica, Arial, sans-serif" font-size="12" letter-spacing="2.6" fill="#5a6b91">RESEARCH TRUST</text>
+</svg>

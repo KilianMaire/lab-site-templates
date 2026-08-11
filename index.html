@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trois modèles de site pour un groupe de recherche</title>
+    <meta
+      name="description"
+      content="Trois présentations d'un même site de laboratoire, bilingues EN/FR, à contenu partagé. Signature, Atlas et Cadre."
+    />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="signature/assets/logo-mark.svg" type="image/svg+xml" />
+
+    <style>
+      /* Self-hosted, like the sites themselves: no request ever leaves for a
+         font CDN, which is what keeps this clean under the GDPR. */
+      @font-face {
+        font-family: "Archivo Narrow";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("fonts/archivo-narrow-latin-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Archivo Narrow";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("fonts/archivo-narrow-latin-700-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Inter Variable";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+      }
+
+      :root {
+        --navy: #0d1b3e;
+        --navy-deep: #060d20;
+        --accent: #7fa8d9;
+        --accent-strong: #4a7ec0;
+        --ink: #171a20;
+        --muted: #5c6675;
+        --rule: #e1e6ed;
+        --paper: #ffffff;
+        --paper-alt: #f5f7fa;
+        --display: "Archivo Narrow", "Helvetica Neue", Arial, sans-serif;
+        --body: "Inter Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+        --gutter: clamp(1.25rem, 5vw, 4rem);
+        --shell: 1180px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .shell {
+        max-width: var(--shell);
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--display);
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: 0.04em;
+        margin: 0 0 0.6em;
+      }
+
+      .eyebrow {
+        font-family: var(--display);
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-size: 0.78rem;
+        color: var(--accent);
+        margin: 0 0 1rem;
+      }
+
+      /* ---------- masthead ---------- */
+      .top {
+        background: var(--navy-deep);
+        color: #fff;
+        padding-block: clamp(3.5rem, 9vw, 6.5rem);
+      }
+
+      .top h1 {
+        font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        max-width: 20ch;
+        margin-bottom: 1.5rem;
+      }
+
+      .top p {
+        color: #b8c4da;
+        max-width: 62ch;
+        margin: 0 0 1.1em;
+      }
+
+      .top__rule {
+        width: 68px;
+        height: 2px;
+        background: var(--accent);
+        margin: 0 0 2rem;
+      }
+
+      .top__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.25rem 2rem;
+        margin-top: 2.75rem;
+      }
+
+      .btn--quote {
+        border-color: var(--accent);
+        color: var(--navy-deep);
+        background: var(--accent);
+      }
+
+      .btn--quote:hover {
+        background: #fff;
+        border-color: #fff;
+        color: var(--navy-deep);
+      }
+
+      .top__lang {
+        display: flex;
+        gap: 2px;
+        font-family: var(--display);
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .top__lang button {
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+        background: transparent;
+        color: #8b97ad;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 0.4rem 0.9rem;
+        cursor: pointer;
+        border-radius: 2px;
+      }
+
+      .top__lang button[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--navy-deep);
+      }
+
+      /* ---------- the three cards ---------- */
+      .section {
+        padding-block: clamp(3.5rem, 8vw, 6rem);
+      }
+
+      .section--alt {
+        background: var(--paper-alt);
+        border-block: 1px solid var(--rule);
+      }
+
+      /* Same treatment as the section headings inside the sites themselves. */
+      .section h2 {
+        font-size: clamp(1.6rem, 3vw, 2.3rem);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.9rem;
+      }
+
+      .cards {
+        display: grid;
+        gap: 2.5rem;
+        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+        list-style: none;
+        margin: 2.5rem 0 0;
+        padding: 0;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--rule);
+        border-radius: 2px;
+        background: var(--paper);
+        overflow: hidden;
+      }
+
+      .card__shot {
+        display: block;
+        width: 100%;
+        /* Matches the capture ratio, so the shots are shown whole rather than cropped. */
+        aspect-ratio: 1400 / 681;
+        object-fit: cover;
+        object-position: top center;
+        border-bottom: 1px solid var(--rule);
+        background: var(--navy-deep);
+      }
+
+      .card__body {
+        padding: 1.5rem 1.6rem 1.75rem;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+
+      .card__name {
+        font-size: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin: 0 0 0.2rem;
+      }
+
+      .card__kind {
+        font-family: var(--display);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 0.72rem;
+        color: var(--accent-strong);
+        margin: 0 0 0.9rem;
+      }
+
+      .card p {
+        margin: 0 0 1.1em;
+        color: var(--muted);
+      }
+
+      .card ul {
+        margin: 0 0 1.6rem;
+        padding-left: 1.1rem;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .card li {
+        margin-bottom: 0.3rem;
+      }
+
+      .card__go {
+        margin-top: auto;
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-block;
+        font-family: var(--display);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 0.8rem;
+        padding: 0.8rem 1.4rem;
+        border: 1px solid var(--navy);
+        color: var(--navy);
+        text-decoration: none;
+        border-radius: 2px;
+      }
+
+      .btn:hover {
+        background: var(--navy);
+        color: #fff;
+      }
+
+      .btn--ghost {
+        border-color: var(--rule);
+        color: var(--muted);
+      }
+
+      .btn--ghost:hover {
+        background: var(--paper-alt);
+        color: var(--navy);
+      }
+
+      /* ---------- shared-features list ---------- */
+      .feats {
+        display: grid;
+        gap: 2rem 2.5rem;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        list-style: none;
+        margin: 2.5rem 0 0;
+        padding: 0;
+      }
+
+      .feats h3 {
+        font-size: 0.86rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--navy);
+        border-top: 2px solid var(--accent-strong);
+        padding-top: 0.85rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .feats p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .lede {
+        font-size: 1.16rem;
+        color: var(--muted);
+        max-width: 68ch;
+        margin: 0;
+      }
+
+      .note {
+        margin-top: 2.5rem;
+        border-left: 3px solid var(--rule);
+        padding-left: 1.2rem;
+        color: var(--muted);
+        font-size: 0.92rem;
+        max-width: 68ch;
+      }
+
+      .foot {
+        background: var(--navy-deep);
+        color: #9daabf;
+        padding-block: 2.5rem;
+        font-size: 0.88rem;
+      }
+
+      .foot a {
+        color: #c9d6ea;
+      }
+
+      /* Only the active language's copy is in the accessibility tree. */
+      [data-lang]:not([data-lang="fr"]) {
+        display: none;
+      }
+
+      html[lang="en"] [data-lang="fr"] {
+        display: none;
+      }
+
+      html[lang="en"] [data-lang="en"] {
+        display: revert;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="top">
+      <div class="shell">
+        <p class="eyebrow">
+          <span data-lang="fr">Modèles de site · Groupe de recherche</span>
+          <span data-lang="en">Website templates · Research group</span>
+        </p>
+
+        <h1>
+          <span data-lang="fr">Un même site, trois présentations</span>
+          <span data-lang="en">One site, three presentations</span>
+        </h1>
+
+        <div class="top__rule"></div>
+
+        <p data-lang="fr">
+          Les trois versions ci-dessous partagent exactement le même contenu, les mêmes
+          fichiers de données et la même structure de pages. Seule change la façon dont
+          elles le présentent : la quantité d'images et la densité typographique. Un
+          groupe peut donc changer d'allure sans réécrire une ligne de contenu.
+        </p>
+        <p data-lang="en">
+          The three versions below share exactly the same content, the same data files
+          and the same page structure. What changes is how they present it: how much
+          imagery they carry and how dense the typography is. A group can therefore
+          change its look without rewriting a line of content.
+        </p>
+
+        <p data-lang="fr">
+          Chacune est bilingue anglais et français, et chacune est un site complet :
+          recherche, équipe, publications, offres d'emploi, contact.
+        </p>
+        <p data-lang="en">
+          Each one is bilingual, English and French, and each is a complete site:
+          research, team, publications, job openings, contact.
+        </p>
+
+        <div class="top__actions">
+          <a
+            class="btn btn--quote"
+            data-lang="fr"
+            href="mailto:mairekilian@gmail.com?subject=Devis%20%3A%20site%20de%20groupe%20de%20recherche"
+          >Demander un devis</a>
+          <a
+            class="btn btn--quote"
+            data-lang="en"
+            href="mailto:mairekilian@gmail.com?subject=Quote%3A%20research%20group%20website"
+          >Request a quote</a>
+
+          <div class="top__lang">
+            <button type="button" data-set-lang="fr" aria-pressed="true">Français</button>
+            <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="shell">
+          <h2 data-lang="fr">Les trois modèles</h2>
+          <h2 data-lang="en">The three templates</h2>
+
+          <p class="lede" data-lang="fr">
+            Ouvrez-en un : la barre du haut permet de passer aux deux autres sans perdre
+            la page où vous êtes.
+          </p>
+          <p class="lede" data-lang="en">
+            Open one: the bar at the top switches to the other two without losing the
+            page you are on.
+          </p>
+
+          <ul class="cards">
+            <li class="card">
+              <img
+                class="card__shot"
+                src="shots/signature.jpg"
+                alt="Modèle Signature : l'ouverture filmée de la page d'accueil"
+                loading="lazy"
+              />
+              <div class="card__body">
+                <p class="card__kind">
+                  <span data-lang="fr">Version de référence</span>
+                  <span data-lang="en">Reference build</span>
+                </p>
+                <h3 class="card__name">Signature</h3>
+
+                <p data-lang="fr">
+                  Une ouverture filmée en pleine page, une image par axe de recherche,
+                  une bande courte de vie de laboratoire. L'équilibre par défaut entre
+                  le texte et l'image.
+                </p>
+                <p data-lang="en">
+                  A full-page video opening, one image per research axis, a short
+                  lab-life strip. The default balance between text and image.
+                </p>
+
+                <ul data-lang="fr">
+                  <li>Vidéo d'ouverture en boucle, pleine hauteur</li>
+                  <li>Quatre vues de laboratoire</li>
+                  <li>Titres de page sur aplat navy</li>
+                </ul>
+                <ul data-lang="en">
+                  <li>Looping opening video, full height</li>
+                  <li>Four lab frames</li>
+                  <li>Page titles on a navy slab</li>
+                </ul>
+
+                <div class="card__go">
+                  <a class="btn" href="signature/fr/">Voir en français</a>
+                  <a class="btn btn--ghost" href="signature/en/">In English</a>
+                </div>
+              </div>
+            </li>
+
+            <li class="card">
+              <img
+                class="card__shot"
+                src="shots/atlas.jpg"
+                alt="Modèle Atlas : la bande de trois images sous l'ouverture"
+                loading="lazy"
+              />
+              <div class="card__body">
+                <p class="card__kind">
+                  <span data-lang="fr">Conduit par l'image</span>
+                  <span data-lang="en">Image-led</span>
+                </p>
+                <h3 class="card__name">Atlas</h3>
+
+                <p data-lang="fr">
+                  Pour un groupe qui a de quoi montrer. Un bandeau photographique sur
+                  chaque page, des planches de recherche en portrait, une galerie en
+                  mosaïque, et davantage de blanc autour.
+                </p>
+                <p data-lang="en">
+                  For a group with something to show. A photographic banner on every
+                  page, portrait research plates, a mosaic gallery, and more air around
+                  everything.
+                </p>
+
+                <ul data-lang="fr">
+                  <li>Bande de trois images sous l'ouverture</li>
+                  <li>Bandeau photo sur les pages intérieures</li>
+                  <li>Jeu d'images entièrement distinct</li>
+                </ul>
+                <ul data-lang="en">
+                  <li>Three-image band under the opening</li>
+                  <li>Photographic banner on inner pages</li>
+                  <li>A completely separate image set</li>
+                </ul>
+
+                <div class="card__go">
+                  <a class="btn" href="atlas/fr/">Voir en français</a>
+                  <a class="btn btn--ghost" href="atlas/en/">In English</a>
+                </div>
+              </div>
+            </li>
+
+            <li class="card">
+              <img
+                class="card__shot"
+                src="shots/cadre.jpg"
+                alt="Modèle Cadre : une scène épinglée, texte et planche sur la vidéo"
+                loading="lazy"
+              />
+              <div class="card__body">
+                <p class="card__kind">
+                  <span data-lang="fr">Cinématographique</span>
+                  <span data-lang="en">Cinematic</span>
+                </p>
+                <h3 class="card__name">Cadre</h3>
+
+                <p data-lang="fr">
+                  La vidéo occupe tout l'écran et reste fixe pendant que le texte défile
+                  par-dessus, en alternant de côté. D'un axe au suivant, une séquence se
+                  fond dans la suivante plutôt que de céder la place d'un coup.
+                </p>
+                <p data-lang="en">
+                  Footage fills the screen and holds still while the text scrolls over
+                  it, alternating sides. From one axis to the next, one clip dissolves
+                  into the following one rather than cutting away.
+                </p>
+
+                <ul data-lang="fr">
+                  <li>Fondu enchaîné piloté par le défilement</li>
+                  <li>Texte à gauche et à droite en alternance</li>
+                  <li>Apparition progressive du contenu</li>
+                </ul>
+                <ul data-lang="en">
+                  <li>Scroll-driven cross-fade between clips</li>
+                  <li>Copy alternating left and right</li>
+                  <li>Content fading up as it arrives</li>
+                </ul>
+
+                <div class="card__go">
+                  <a class="btn" href="cadre/fr/">Voir en français</a>
+                  <a class="btn btn--ghost" href="cadre/en/">In English</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section section--alt">
+        <div class="shell">
+          <h2 data-lang="fr">Ce que les trois ont en commun</h2>
+          <h2 data-lang="en">What all three share</h2>
+
+          <ul class="feats">
+            <li>
+              <h3 data-lang="fr">Bilingue de bout en bout</h3>
+              <h3 data-lang="en">Bilingual throughout</h3>
+              <p data-lang="fr">
+                Chaque page existe en anglais et en français, avec les balises
+                <code>hreflang</code> correspondantes. Ajouter une langue revient à
+                ajouter un code et un bloc de traductions.
+              </p>
+              <p data-lang="en">
+                Every page exists in English and French, with matching
+                <code>hreflang</code> tags. Adding a language means adding a code and a
+                block of translations.
+              </p>
+            </li>
+
+            <li>
+              <h3 data-lang="fr">Le contenu dans des fichiers, pas dans le code</h3>
+              <h3 data-lang="en">Content in files, not in code</h3>
+              <p data-lang="fr">
+                Membres, publications, actualités, axes de recherche et financeurs vivent
+                chacun dans un fichier de données. Ajouter quelqu'un ne demande jamais
+                d'ouvrir un gabarit.
+              </p>
+              <p data-lang="en">
+                Members, publications, news, research axes and funders each live in a
+                data file. Adding a person never means opening a template.
+              </p>
+            </li>
+
+            <li>
+              <h3 data-lang="fr">Offres d'emploi</h3>
+              <h3 data-lang="en">Job openings</h3>
+              <p data-lang="fr">
+                Un poste publié fait apparaître seul sa fiche, son PDF, un bandeau sur
+                l'accueil et un compteur dans la navigation. Le fichier vidé, tout
+                disparaît et la phrase d'invitation reprend sa place.
+              </p>
+              <p data-lang="en">
+                A published position brings up its own card, its PDF, a home-page band
+                and a count in the navigation. Empty the file and all of it disappears,
+                leaving the standing invitation to write.
+              </p>
+            </li>
+
+            <li>
+              <h3 data-lang="fr">Hébergement statique</h3>
+              <h3 data-lang="en">Static hosting</h3>
+              <p data-lang="fr">
+                Le résultat est un dossier de fichiers HTML. Il se sert depuis
+                l'hébergement de l'université, GitHub Pages ou n'importe quel serveur.
+                Ni base de données, ni administration à maintenir.
+              </p>
+              <p data-lang="en">
+                The output is a folder of HTML files. It serves from a university host,
+                GitHub Pages or any server. No database, no admin to maintain.
+              </p>
+            </li>
+
+            <li>
+              <h3 data-lang="fr">Polices auto-hébergées</h3>
+              <h3 data-lang="en">Self-hosted fonts</h3>
+              <p data-lang="fr">
+                Aucune requête ne part vers un service tiers au chargement d'une page, ce
+                qui évite le problème que pose Google Fonts au regard du RGPD.
+              </p>
+              <p data-lang="en">
+                No request leaves for a third-party service when a page loads, which
+                avoids the problem Google Fonts poses under the GDPR.
+              </p>
+            </li>
+
+            <li>
+              <h3 data-lang="fr">Logos des financeurs</h3>
+              <h3 data-lang="en">Funder logos</h3>
+              <p data-lang="fr">
+                Les financeurs de la démonstration sont inventés et leurs marques ont été
+                dessinées pour elle. Sur votre site, les marques proviendront des kits de
+                presse des organismes eux-mêmes : elles ne sont jamais redessinées,
+                recolorées ni recadrées.
+              </p>
+              <p data-lang="en">
+                The funders in the demo are invented and their marks were drawn for it. On
+                your own site the marks come from the organisations' own press kits: they
+                are never redrawn, recoloured or cropped.
+              </p>
+            </li>
+          </ul>
+
+          <p class="note" data-lang="fr">
+            <strong>Tout le contenu affiché est fictif.</strong> Le groupe, l'institution,
+            les membres, les financeurs, les publications et les revues qui les publient
+            ont été inventés pour cette démonstration : aucune personne et aucune
+            organisation réelle n'y figure, et les publications ne portent volontairement
+            aucun DOI, de sorte que rien ne renvoie nulle part. Les photographies et les
+            micrographies ont été générées : elles ne montrent aucun visage reconnaissable
+            et ne sont les données d'aucune expérience. Les séquences vidéo proviennent de
+            banques d'images libres. L'annonce de poste est un document d'exemple, signalé
+            comme tel dans le PDF. Tout cela est fait pour être remplacé par vos propres
+            documents.
+          </p>
+          <p class="note" data-lang="en">
+            <strong>Everything shown here is fictional.</strong> The group, the institution,
+            the people, the funders, the publications and the journals that publish them were
+            invented for this demonstration: no real person or organisation appears, and the
+            publications deliberately carry no DOI, so nothing resolves anywhere. The
+            photographs and micrographs were generated: no face is recognisable and none of
+            them is data from any experiment. The video clips come from free stock libraries.
+            The job announcement is an example document, marked as such in the PDF. All of it
+            is meant to be replaced with your own material.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <section class="section" style="text-align:center">
+      <div class="shell">
+        <h2 data-lang="fr">Un de ces modèles vous irait ?</h2>
+        <h2 data-lang="en">Would one of these suit you?</h2>
+
+        <p class="lede" style="margin-inline:auto" data-lang="fr">
+          Dites-moi lequel, ce que votre groupe publie et sous quelle échéance. Je vous
+          réponds avec un devis et un délai.
+        </p>
+        <p class="lede" style="margin-inline:auto" data-lang="en">
+          Tell me which one, what your group publishes and by when you need it. I will
+          come back with a quote and a timeline.
+        </p>
+
+        <p style="margin-top:2rem">
+          <a
+            class="btn btn--quote"
+            data-lang="fr"
+            href="mailto:mairekilian@gmail.com?subject=Devis%20%3A%20site%20de%20groupe%20de%20recherche"
+          >Demander un devis</a>
+          <a
+            class="btn btn--quote"
+            data-lang="en"
+            href="mailto:mairekilian@gmail.com?subject=Quote%3A%20research%20group%20website"
+          >Request a quote</a>
+        </p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="shell">
+        <p data-lang="fr" style="margin: 0">
+          Une question sur l'un de ces modèles :
+          <a href="mailto:mairekilian@gmail.com">mairekilian@gmail.com</a>
+        </p>
+        <p data-lang="en" style="margin: 0">
+          Questions about any of these:
+          <a href="mailto:mairekilian@gmail.com">mairekilian@gmail.com</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      /**
+       * The page carries both languages and shows one. Starting from the visitor's
+       * own preference beats defaulting to French for someone who reads neither.
+       */
+      const buttons = document.querySelectorAll("[data-set-lang]");
+
+      function setLang(code) {
+        document.documentElement.lang = code;
+        buttons.forEach((b) =>
+          b.setAttribute("aria-pressed", String(b.dataset.setLang === code)),
+        );
+      }
+
+      buttons.forEach((b) =>
+        b.addEventListener("click", () => setLang(b.dataset.setLang)),
+      );
+
+      const preferred = (navigator.languages || [navigator.language || ""])
+        .map((tag) => tag.split("-")[0])
+        .find((code) => code === "fr" || code === "en");
+
+      if (preferred) setLang(preferred);
+    </script>
+  </body>
+</html>

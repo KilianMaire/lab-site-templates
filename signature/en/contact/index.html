@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en" data-theme="signature"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contact · Lindhardt Lab</title><meta name="description" content="Where to find us and who to write to."><meta name="robots" content="noindex, nofollow"><link rel="icon" href="/lab-site-templates/signature/assets/logo-mark.svg" type="image/svg+xml"><link rel="alternate icon" href="/lab-site-templates/signature/assets/logo.png"><meta property="og:title" content="Contact · Lindhardt Lab"><meta property="og:description" content="Where to find us and who to write to."><meta property="og:type" content="website"><meta property="og:image" content="https://www.barrier-immunology.example/lab-site-templates/signature/assets/signature/hero.jpg"><link rel="alternate" hreflang="en" href="/lab-site-templates/signature/en/contact/"><link rel="alternate" hreflang="fr" href="/lab-site-templates/signature/fr/contact/"><link rel="stylesheet" href="/lab-site-templates/signature/_astro/BgVideo.vO15AdNp.css"></head><body><a class="skip-link" href="#main">Skip to main content</a><div class="xbar"><div class="xbar__inner"><a class="xbar__home" href="/lab-site-templates/">The three templates</a><div class="xbar__set" role="group" aria-label="Template"><a class="xbar__opt xbar__opt--on" href="/lab-site-templates/signature/en/contact/" aria-current="true" title="The reference build. A full-page video opening, one image per research axis, a short lab-life strip.">Signature</a><a class="xbar__opt" href="/lab-site-templates/atlas/en/contact/" title="Image-led. A photographic banner on every page, portrait research plates, a mosaic gallery.">Atlas</a><a class="xbar__opt" href="/lab-site-templates/cadre/en/contact/" title="Cinematic. Footage runs full screen and stays pinned while each research axis scrolls over it.">Cadre</a></div></div></div><nav class="nav" aria-label="Main navigation"><div class="shell nav__inner"><a class="nav__brand" href="/lab-site-templates/signature/en/"><img src="/lab-site-templates/signature/assets/logo-mark.svg" alt="" width="30" height="30"><span>Lindhardt Lab</span></a><ul class="nav__links"><li><a href="/lab-site-templates/signature/en/research/">Research</a></li><li><a href="/lab-site-templates/signature/en/team/">Team</a></li><li><a href="/lab-site-templates/signature/en/publications/">Publications</a></li><li><a href="/lab-site-templates/signature/en/join/">Join us<span class="nav__badge">1</span></a></li><li><a href="/lab-site-templates/signature/en/contact/" aria-current="page">Contact</a></li></ul><div class="nav__lang" aria-label="Change language"><a href="/lab-site-templates/signature/en/contact/" aria-current="true" hreflang="en">EN</a><a href="/lab-site-templates/signature/fr/contact/" hreflang="fr">FR</a></div></div></nav><main id="main"><header class="pagehead"><div class="shell"><h1>Contact</h1><p>Where to find us and who to write to.</p></div></header><section class="section"><div class="shell cols-2"><ul class="contact-list"><li><strong>Visiting address</strong>Ellingvej 12, Building C<br>NG-8200 Northgate<br></li><li style="margin-top:1.5rem"><strong>Email</strong><a href="mailto:mairekilian@gmail.com">mairekilian@gmail.com</a></li><li style="margin-top:1.5rem"><strong>Administration</strong>Ingrid Sahl, Group coordinator<br><a href="mailto:mairekilian@gmail.com">mairekilian@gmail.com</a></li><li style="margin-top:1.5rem"><strong>Institution</strong><a href="https://www.barrier-immunology.example/" rel="noopener">Barrier Immunology Group</a><br><a href="https://www.northgate-university.example/molecular-medicine/" rel="noopener">Institute for Molecular Medicine, Northgate University</a></li></ul><div><img src="/lab-site-templates/signature/assets/lab-microscope.jpg" alt="" loading="lazy" style="border-radius:2px"></div></div></section></main><footer class="footer"><div class="shell"><div class="footer__grid"><div><h4>About</h4><p>The Lindhardt Lab is part of the Institute for Molecular Medicine at Northgate University.</p></div><div><h4>Pages</h4><ul style="list-style:none;padding:0;margin:0;line-height:2"><li><a href="/lab-site-templates/signature/en/research/">Research</a></li><li><a href="/lab-site-templates/signature/en/team/">Team</a></li><li><a href="/lab-site-templates/signature/en/publications/">Publications</a></li><li><a href="/lab-site-templates/signature/en/join/">Join us</a></li><li><a href="/lab-site-templates/signature/en/contact/">Contact</a></li></ul></div><div><h4>Contact</h4><p>Ellingvej 12, Building C<br>NG-8200 Northgate<br><a href="mailto:mairekilian@gmail.com">mairekilian@gmail.com</a></p></div></div><div class="footer__bottom"><span>© 2026 Lindhardt Lab, Institute for Molecular Medicine, Northgate University</span><span>All rights reserved.</span></div></div></footer><script>
+  (function () {
+    // The stacked scene clips have their own driver; leaving them in here
+    // would mean two scripts fighting over play and pause.
+    var videos = document.querySelectorAll("video[data-bgvideo]:not(.vstack__media)");
+    if (!videos.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    function play(v) {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+
+    if (!("IntersectionObserver" in window)) {
+      Array.prototype.forEach.call(videos, play);
+      return;
+    }
+
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) play(e.target);
+          else e.target.pause();
+        });
+      },
+      { rootMargin: "150px" },
+    );
+
+    Array.prototype.forEach.call(videos, function (v) {
+      io.observe(v);
+    });
+  })();
+</script></body></html>
